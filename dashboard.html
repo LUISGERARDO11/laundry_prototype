@@ -1,0 +1,268 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <title>Dashboard | LavAdmin</title>
+
+  <!-- Bootstrap -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.1/font/bootstrap-icons.css" rel="stylesheet">
+
+  <style>
+    body {
+      overflow-x: hidden;
+    }
+
+    /* Sidebar */
+    #sidebar {
+      width: 220px;
+      min-height: 100vh;
+      background-color: #0d6efd;
+      transition: margin-left 0.3s;
+    }
+
+    #sidebar.hidden {
+      margin-left: -220px;
+    }
+
+    #sidebar .nav-link {
+      color: #fff;
+    }
+
+    #sidebar .nav-link.active,
+    #sidebar .nav-link:hover {
+      background-color: rgba(255,255,255,0.2);
+    }
+
+    /* Service cards */
+    .service-card {
+      transition: all 0.2s ease-in-out;
+      cursor: pointer;
+    }
+
+    .service-card:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 0.75rem 1.5rem rgba(0,0,0,0.15);
+    }
+  </style>
+</head>
+
+<body class="bg-light">
+
+<div class="d-flex">
+
+  <!-- Sidebar -->
+  <div id="sidebar" class="p-3">
+    <h5 class="text-white fw-bold mb-4">Lavandería</h5>
+
+    <ul class="nav nav-pills flex-column gap-1">
+      <li class="nav-item">
+        <a class="nav-link active" href="#">
+          <i class="bi bi-speedometer2 me-2"></i> Dashboard
+        </a>
+      </li>
+      <li class="nav-item">
+        <a class="nav-link" href="#">
+          <i class="bi bi-bag-check me-2"></i> Pedidos
+        </a>
+      </li>
+    </ul>
+  </div>
+
+  <!-- Main content -->
+  <div class="flex-grow-1">
+
+    <!-- Navbar -->
+    <nav class="navbar navbar-light bg-white shadow-sm px-3">
+      <button class="btn btn-outline-primary btn-sm" id="toggleSidebar">
+        <i class="bi bi-list"></i>
+      </button>
+
+      <div class="ms-auto">
+        <a href="index.html" class="btn btn-outline-secondary btn-sm">
+          <i class="bi bi-box-arrow-right"></i> Salir
+        </a>
+      </div>
+    </nav>
+
+    <div class="container-fluid mt-4">
+
+      <!-- Título -->
+      <div class="mb-4">
+        <h4 class="fw-bold mb-0">Dashboard</h4>
+        <small class="text-muted">Resumen general del estado de la lavandería</small>
+      </div>
+
+      <!-- KPI Cards -->
+      <div class="row g-3 mb-4">
+
+        <div class="col-md">
+          <div class="card shadow-sm border-0">
+            <div class="card-body">
+              <small class="text-muted">Órdenes registradas hoy</small>
+              <h3 class="mb-0">12</h3>
+              <i class="bi bi-calendar-plus fs-3 text-primary"></i>
+            </div>
+          </div>
+        </div>
+
+        <div class="col-md">
+          <div class="card shadow-sm border-0">
+            <div class="card-body">
+              <small class="text-muted">Órdenes totales en proceso</small>
+              <h3 class="mb-0">5</h3>
+              <i class="bi bi-arrow-repeat fs-3 text-warning"></i>
+            </div>
+          </div>
+        </div>
+
+        <div class="col-md">
+          <div class="card shadow-sm border-0">
+            <div class="card-body">
+              <small class="text-muted">Órdenes totales listas</small>
+              <h3 class="mb-0">3</h3>
+              <i class="bi bi-check-circle fs-3 text-success"></i>
+            </div>
+          </div>
+        </div>
+
+        <div class="col-md">
+          <div class="card shadow-sm border-0">
+            <div class="card-body">
+              <small class="text-muted">Órdenes entregadas hoy</small>
+              <h3 class="mb-0">7</h3>
+              <i class="bi bi-truck fs-3 text-info"></i>
+            </div>
+          </div>
+        </div>
+
+        <div class="col-md">
+          <div class="card shadow-sm border-0">
+            <div class="card-body">
+              <small class="text-muted">Órdenes totales entregadas</small>
+              <h3 class="mb-0">124</h3>
+              <i class="bi bi-archive fs-3 text-secondary"></i>
+            </div>
+          </div>
+        </div>
+
+      </div>
+
+      <!-- Servicios -->
+      <div class="mb-3">
+        <h5 class="fw-bold">Registrar nuevo servicio</h5>
+        <small class="text-muted">Selecciona el tipo de servicio</small>
+      </div>
+
+    <div class="row g-3">
+
+    <!-- Lavado por kilo -->
+    <div class="col-md-3">
+        <a href="pedidos.html?service=kilo" class="text-decoration-none">
+        <div class="card service-card border-0 shadow-sm h-100 text-center">
+            <div class="card-body">
+            <i class="bi bi-speedometer2 fs-1 text-primary"></i>
+            <h6 class="mt-2">Lavado por kilo</h6>
+            <small class="text-muted">Por peso</small>
+            </div>
+        </div>
+        </a>
+    </div>
+
+    <!-- Chamarras -->
+    <div class="col-md-3">
+        <a href="pedidos.html?service=chamarras" class="text-decoration-none">
+        <div class="card service-card border-0 shadow-sm h-100 text-center">
+            <div class="card-body">
+            <i class="bi bi-person-bounding-box fs-1 text-primary"></i>
+            <h6 class="mt-2">Chamarras</h6>
+            <small class="text-muted">Por pieza</small>
+            </div>
+        </div>
+        </a>
+    </div>
+
+    <!-- Colchas / Edredones -->
+    <div class="col-md-3">
+        <a href="pedidos.html?service=edredones" class="text-decoration-none">
+        <div class="card service-card border-0 shadow-sm h-100 text-center">
+            <div class="card-body">
+            <i class="bi bi-layers fs-1 text-primary"></i>
+            <h6 class="mt-2">Colchas / Edredones</h6>
+            <small class="text-muted">Por pieza</small>
+            </div>
+        </div>
+        </a>
+    </div>
+
+    <!-- Sábanas -->
+    <div class="col-md-3">
+        <a href="pedidos.html?service=sabanas" class="text-decoration-none">
+        <div class="card service-card border-0 shadow-sm h-100 text-center">
+            <div class="card-body">
+            <i class="bi bi-square fs-1 text-primary"></i>
+            <h6 class="mt-2">Sábanas</h6>
+            <small class="text-muted">Por pieza</small>
+            </div>
+        </div>
+        </a>
+    </div>
+
+    <!-- Cobijas -->
+    <div class="col-md-3">
+        <a href="pedidos.html?service=cobijas" class="text-decoration-none">
+        <div class="card service-card border-0 shadow-sm h-100 text-center">
+            <div class="card-body">
+            <i class="bi bi-cloud fs-1 text-primary"></i>
+            <h6 class="mt-2">Cobijas</h6>
+            <small class="text-muted">Por pieza</small>
+            </div>
+        </div>
+        </a>
+    </div>
+
+    <!-- Tenis -->
+    <div class="col-md-3">
+        <a href="pedidos.html?service=tenis" class="text-decoration-none">
+        <div class="card service-card border-0 shadow-sm h-100 text-center">
+            <div class="card-body">
+            <i class="bi bi-bounding-box fs-1 text-primary"></i>
+            <h6 class="mt-2">Tenis</h6>
+            <small class="text-muted">Por pieza</small>
+            </div>
+        </div>
+        </a>
+    </div>
+
+    <!-- Planchado -->
+    <div class="col-md-3">
+        <a href="pedidos.html?service=planchado" class="text-decoration-none">
+        <div class="card service-card border-0 shadow-sm h-100 text-center">
+            <div class="card-body">
+            <i class="bi bi-lightning-charge fs-1 text-primary"></i>
+            <h6 class="mt-2">Planchado</h6>
+            <small class="text-muted">Por pieza</small>
+            </div>
+        </div>
+        </a>
+    </div>
+
+    </div>
+
+
+    </div>
+  </div>
+</div>
+
+<!-- JS -->
+<script>
+  const toggleBtn = document.getElementById("toggleSidebar");
+  const sidebar = document.getElementById("sidebar");
+
+  toggleBtn.addEventListener("click", () => {
+    sidebar.classList.toggle("hidden");
+  });
+</script>
+
+</body>
+</html>
